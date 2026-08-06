@@ -36,7 +36,6 @@ A console-based **Bank Management System** built using **Python** and **Object-O
 Bank-Management-System/
 │
 ├── Bank_management_system.py    # Main source code
-├── bank.txt                     # Stores customer records
 └── README.md                    # Project documentation
 ```
 
@@ -55,7 +54,7 @@ Bank-Management-System/
 3. Run the program:
 
    ```bash
-   python bank_management_system.py
+   python Bank_management_system.py
    ```
 
 ---
