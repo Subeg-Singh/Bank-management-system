@@ -18,7 +18,7 @@ class Account:
 
         check = self.check_pin()
         if not check:
-            print("Pin verification failed. Cannot view customer details.", end=gap)
+            print("⚠️  Pin verification failed. Cannot view customer details.", end=gap)
             return None
 
         print(f"Name: {self.name}")
@@ -32,7 +32,7 @@ class Account:
         check = self.check_pin()
 
         if not check:
-            print("Pin verification failed. Cannot deposit money.", end=gap)
+            print("⚠️  Pin verification failed. Cannot deposit money.", end=gap)
             return
 
         if amount <= 0:
@@ -58,15 +58,15 @@ class Account:
         check = self.check_pin()
 
         if not check:
-            print("Pin verification failed. Cannot withdraw money.", end=gap)
+            print("⚠️  Pin verification failed. Cannot withdraw money.", end=gap)
             return
 
         if amount > self.balance:
-            print("Insufficient balance.", end=gap)
+            print("⚠️  Insufficient balance.", end=gap)
             return
 
         if amount <= 0:
-            print("Withdrawal amount must be greater than zero.", end=gap)
+            print("⚠️  Withdrawal amount must be greater than zero.", end=gap)
             return
 
         self.balance -= amount
@@ -87,7 +87,7 @@ class Account:
 
         check = self.check_pin()
         if not check:
-            print("Pin verification failed. Cannot check balance.", end=gap)
+            print("⚠️  Pin verification failed. Cannot check balance.", end=gap)
             return
 
         print(f"Balance for account number {self.acc_no} is {self.balance}.", end=gap)
@@ -97,7 +97,7 @@ class Account:
         check = self.check_pin()
 
         if not check:
-            print("Pin verification failed. Cannot delete customer.", end=gap)
+            print("⚠️  Pin verification failed. Cannot delete customer.", end=gap)
             return
 
         with open("bank.txt", "r") as f:
@@ -115,7 +115,7 @@ class Account:
                     new_lines.append(line)
 
             if not found:
-                print(f"Customer with account number {self.acc_no} not found.", end=gap)
+                print(f"⚠️  Customer with account number {self.acc_no} not found.", end=gap)
                 return
 
         with open("bank.txt", "w") as f:
@@ -137,7 +137,7 @@ class Account:
 
         check = self.check_pin()
         if not check:
-            print("Pin verification failed. Cannot calculate income tax.", end=gap)
+            print("⚠️  Pin verification failed. Cannot calculate income tax.", end=gap)
             return None
 
         taxable_income = self.income - 75000
@@ -214,7 +214,7 @@ class Account:
                 pin = int(input("Enter your pin again:"))
 
             except ValueError:
-                print("PIN must contain only numbers.", end=gap)
+                print("⚠️  PIN must contain only numbers.", end=gap)
                 continue
 
             if pin == self.pin:
@@ -225,7 +225,7 @@ class Account:
             print(f"Incorrect pin. You have {3-tries} tries left.")
 
         print(
-            "You have exceeded the maximum number of tries. Please try again later.",
+            "⚠️  You have exceeded the maximum number of tries. Please try again later.",
             end=gap,
         )
         time.sleep(300)
@@ -268,17 +268,17 @@ def create_account():
     try:
         age = int(input("Enter age: "))
     except ValueError:
-        print("Age must be a number.", end=gap)
+        print("⚠️  Age must be a number.", end=gap)
         return None
 
     if age < 18:
-        print("You must be at least 18 years old to create an account.", end=gap)
+        print("⚠️  You must be at least 18 years old to create an account.", end=gap)
         return None
 
     try:
         income = int(input("Enter income: "))
     except ValueError:
-        print("Income must be a number.", end=gap)
+        print("⚠️  Income must be a number.", end=gap)
         return None
 
     balance = 0
@@ -341,7 +341,7 @@ Enter your choice:"""
         )
 
     except ValueError:
-        print("Invalid input. Please enter a number between 1 and 8.", end=gap)
+        print("⚠️  Invalid input. Please enter a number between 1 and 8.", end=gap)
         continue
 
     if choice == 1:
@@ -349,7 +349,7 @@ Enter your choice:"""
         customer = create_account()
 
         if customer is None:
-            print("Failed to create customer account.", end=gap)
+            print("⚠️  Failed to create customer account.", end=gap)
         else:
             customer.save_to_file()
 
@@ -360,7 +360,7 @@ Enter your choice:"""
         customer = read_data(acc_no)
 
         if customer is None:
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
 
         else:
             old_balance = customer.balance
@@ -381,7 +381,7 @@ Enter your choice:"""
 
         if customer is None:
 
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
             continue
 
         else:
@@ -400,7 +400,7 @@ Enter your choice:"""
         acc_no = int(input("Enter your account number to check balance:"))
         customer = read_data(acc_no)
         if customer is None:
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
         else:
             customer.check_balance()
 
@@ -409,7 +409,7 @@ Enter your choice:"""
         acc_no = int(input("Enter your account number to calculate income tax:"))
         customer = read_data(acc_no)
         if customer is None:
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
         else:
             tax = customer.calculate_income_tax()
             print(
@@ -421,7 +421,7 @@ Enter your choice:"""
         acc_no = int(input("Enter your account number to view details:"))
         customer = read_data(acc_no)
         if customer is None:
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
         else:
             customer.display_details()
 
@@ -430,10 +430,13 @@ Enter your choice:"""
         acc_no = int(input("Enter the account number of the customer to delete:"))
         customer = read_data(acc_no)
         if customer is None:
-            print(f"Customer with account number {acc_no} not found.", end=gap)
+            print(f"⚠️  Customer with account number {acc_no} not found.", end=gap)
         else:
             customer.dlt_customer()
 
     elif choice == 8:
         print("Thank you for using Bank Management System.", end=gap)
         break
+
+    elif choice >= 8:
+        print('⚠️  Please enter a choice between 1 to 8.',end=gap)
